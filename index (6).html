@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>حكايتنا ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#2a1038;--plum:#4b1d52;--rose:#ff7d9c;--paper:#fff6ee;--gold:#f6c66b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,sans-serif;background:linear-gradient(var(--night),var(--plum),var(--night));color:var(--paper);min-height:100vh;line-height:1.9;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Aref Ruqaa',serif;line-height:1.6}
+h1{font-size:2.6rem;color:var(--gold)}
+h2{font-size:1.8rem;margin:56px 0 20px}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#gate form{width:100%;max-width:340px}
+.seal{font-size:5rem;color:var(--rose);animation:beat 1.4s infinite}
+input,button{font:inherit;width:100%;border-radius:40px;padding:12px;margin-top:14px;text-align:center}
+input{border:2px solid var(--rose);background:transparent;color:var(--paper);font-size:1.2rem}
+button{border:0;background:var(--rose);color:var(--night);font-weight:700;cursor:pointer}
+#err{color:var(--gold);min-height:2em}
+main{display:none;max-width:520px;margin:auto;padding:48px 20px 100px}
+.counter{font-size:1.2rem}.counter b{display:block;font-size:4rem;color:var(--rose);font-family:'Aref Ruqaa',serif}
+.string{border-top:2px solid var(--gold);display:grid;grid-template-columns:1fr 1fr;gap:28px 14px;padding-top:14px}
+.card{aspect-ratio:3/4;perspective:800px;cursor:pointer;transform:rotate(-3deg);position:relative;background:none;border:0;padding:0;margin:0;border-radius:0}
+.card:nth-child(even){transform:rotate(3deg)}
+.card::before{content:"";position:absolute;top:-20px;left:45%;width:12px;height:30px;background:var(--gold);border-radius:3px;z-index:2}
+.in{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .7s}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);color:var(--night);padding:8px 8px 36px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px #0007}
+.face img{width:100%;height:100%;object-fit:cover}
+.back{transform:rotateY(180deg);padding:14px;font-family:'Aref Ruqaa',serif;font-size:1.1rem}
+.letter{background:var(--paper);color:var(--night);padding:28px 22px;border-radius:4px;font-size:1.15rem;text-align:right}
+.story p{border-right:3px solid var(--rose);padding-right:14px;margin-bottom:22px;text-align:right}
+.story b{color:var(--gold);display:block}
+#music{display:none;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:16px;width:56px;height:56px;font-size:1.4rem;z-index:5}
+.heart{position:fixed;top:-30px;color:var(--rose);pointer-events:none;animation:fall 6s linear forwards}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.heart{display:none}}
+</style>
+</head>
+<body>
+<section id="gate">
+  <form id="f">
+    <div class="seal">❤</div>
+    <h1>جواب ليكي</h1>
+    <p>اكتبي كلمة السر علشان تفتحيه</p>
+    <input id="pass" type="password" inputmode="numeric" aria-label="كلمة السر" autocomplete="off">
+    <button>افتحي الجواب</button>
+    <p id="err" role="alert"></p>
+  </form>
+</section>
+
+<main id="main">
+  <h1 id="name"></h1>
+  <p class="counter">بقالنا مع بعض<b id="days"></b>يوم، ولسه كل يوم بحبك أكتر</p>
+  <h2>صورنا</h2>
+  <p>دوسي على أي صورة وهتلاقي وراها كلام</p><br>
+  <div class="string" id="photos"></div>
+  <h2>ذكرياتنا</h2>
+  <div class="story" id="story"></div>
+  <h2>من قلبي</h2>
+  <div class="letter">
+    من يوم ما دخلتي حياتي وكل حاجة بقى ليها طعم. ضحكتك بتصلّح أسوأ يوم عندي، وصوتك هو المكان اللي برتاح فيه.<br><br>
+    مش بوعدك بحياة من غير زعل، بس بوعدك إني هفضل ماسك إيدك فيها كلها.<br><br>
+    بحبك، النهارده وبكرة وعلى طول ❤
+  </div>
+</main>
+
+<button id="music" aria-label="تشغيل أو إيقاف الأغنية">🎵</button>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+
+<script>
+// ===== عدّل من هنا =====
+const PASSWORD = "12345";
+const HER_NAME = "يا أحلى حاجة في حياتي";
+const START_DATE = "2025-01-01";   // تاريخ ارتباطكم (سنة-شهر-يوم)
+const PHOTOS = [
+  ["photo1.jpg","أول صورة لينا، وأول مرة قلبي يطمن"],
+  ["photo2.jpg","الضحكة دي بالدنيا كلها"],
+  ["photo3.jpg","يوم مش هنساه أبداً"],
+  ["photo4.jpg","وانتي جنبي كل حاجة أحلى"],
+  ["photo5.jpg","بحب تفاصيلك كلها"],
+  ["photo6.jpg","ولسه اللي جاي أحلى"]
+];
+const MEMORIES = [
+  ["أول مرة اتكلمنا","ماكنتش أعرف إن الكلام ده هيغير حياتي."],
+  ["أول خروجة","كنت متوتر جداً، وانتي كنتي قمر."],
+  ["أول مرة قلتلك بحبك","قلبي كان بيدق أسرع من أي وقت."]
+];
+// =======================
+
+const $ = id => document.getElementById(id);
+const song = $("song"), music = $("music");
+
+$("name").textContent = HER_NAME;
+$("days").textContent = Math.max(0, Math.floor((Date.now() - new Date(START_DATE)) / 864e5));
+
+PHOTOS.forEach(([src, text]) => {
+  const c = document.createElement("button");
+  c.className = "card";
+  c.innerHTML = `<span class="in"><span class="face"><img src="${src}" alt="صورتنا"></span><span class="face back">${text}</span></span>`;
+  c.querySelector("img").onerror = e => e.target.replaceWith("حطّ هنا " + src);
+  c.onclick = () => c.classList.toggle("flip");
+  $("photos").append(c);
+});
+MEMORIES.forEach(([t, d]) => $("story").insertAdjacentHTML("beforeend", `<p><b>${t}</b>${d}</p>`));
+
+$("f").onsubmit = e => {
+  e.preventDefault();
+  if ($("pass").value.trim() !== PASSWORD) {
+    $("err").textContent = "كلمة السر غلط، جربي تاني";
+    return;
+  }
+  $("gate").style.display = "none";
+  $("main").style.display = "block";
+  music.style.display = "block";
+  song.play().catch(() => music.textContent = "▶");
+  setInterval(() => {
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = "❤";
+    h.style.left = Math.random() * 95 + "vw";
+    document.body.append(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 900);
+};
+
+music.onclick = () => {
+  if (song.paused) { song.play(); music.textContent = "🎵"; }
+  else { song.pause(); music.textContent = "🔇"; }
+};
+</script>
+</body>
+</html>
