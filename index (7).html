@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Our Memories ❤</title>
+<meta name="claude:search" content="صفحة ذكريات رومانسية بكلمة سر، بعنوان Our Memories وورق مقطوع وسلايدر صور بصور مصغرة ورسالة حب، بألوان أسود وكريمي ووردي للموبايل.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Great+Vibes&family=Playfair+Display:wght@500&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#151313;--cream:#f4e9e1;--paper:#d9cec4;--pink:#e08489;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--cream);font-family:Tajawal,sans-serif;text-align:center;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;gap:14px}
+.our{font-family:'Great Vibes',cursive;font-weight:400}
+#gate h1{font-size:4rem}
+#pass{font:inherit;color:inherit;width:100%;max-width:300px;padding:12px;text-align:center;background:none;border:1px solid var(--cream);border-radius:40px}
+.pill{background:var(--pink);color:var(--black);border-radius:40px;padding:12px 24px;font-weight:700}
+#main{display:none;max-width:460px;margin:auto;position:relative;overflow:hidden}
+.hero{direction:ltr;position:relative;padding:18px 0 24px;background:radial-gradient(circle at 20% 75%,#5a5450aa,transparent 45%),var(--black)}
+.bg{position:absolute;inset:0 0 auto;height:340px;background:url(photo2.jpg) center/cover;filter:grayscale(1) brightness(.4);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.torn{position:absolute;top:0;right:0;width:28%;height:420px;background:var(--paper);clip-path:polygon(8% 0,100% 0,100% 100%,0 86%,22% 82%,12% 76%,19% 68%,6% 61%,15% 52%,4% 44%,13% 37%,3% 28%,14% 19%,6% 11%)}
+.hero>*:not(.bg,.torn){position:relative}
+.top{display:flex;justify-content:space-between;padding:0 6%;font-size:1.9rem;z-index:3}
+h1.title{text-align:left;padding-left:7%;line-height:.9;font-weight:500}
+.title .our{display:block;font-size:clamp(4rem,21vw,6rem);padding-left:8%}
+.title b{display:block;font:500 clamp(2.9rem,14.5vw,4.2rem) 'Playfair Display',serif;margin-top:-18px}
+.sub{text-align:left;padding:12px 7%;font-size:.7rem;letter-spacing:.42em}
+.sub i,.pink{color:var(--pink);font-style:normal}
+.hand{font-family:Caveat,cursive;font-size:1.6rem;line-height:1.1;transform:rotate(-9deg)}
+.hero .note{position:absolute;right:3%;top:150px;color:var(--black);width:24%}
+.stage{margin:18px 0 20px;padding:0 15%}
+.stage::after{content:"";position:absolute;right:-9%;top:9%;width:20%;height:84%;background:url(photo2.jpg) center/cover;filter:grayscale(1) brightness(.6);border-radius:12px;transform:rotate(5deg)}
+.frame{position:relative;z-index:2;aspect-ratio:10/11;border:4px solid var(--cream);border-radius:18px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 18px 40px #000c}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+#count{position:absolute;top:12px;right:12px;background:#111c;border-radius:20px;padding:3px 13px;font-size:.85rem}
+.nav{position:absolute;top:44%;z-index:4;width:46px;height:46px;border-radius:50%;background:#141212d9;border:1px solid #fff6;font-size:1.8rem;line-height:1}
+.deco{position:absolute;left:0;top:30px;width:30%;z-index:3;pointer-events:none;fill:none;stroke:var(--cream);stroke-width:2}
+.thumbs{display:flex;gap:9px;padding:0 4%}
+.thumbs button{flex:1;aspect-ratio:1;border:2px solid #f4e9e199;border-radius:10px;overflow:hidden}
+.thumbs button.on{border:3px solid var(--pink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:28px 5% 24px}
+.foot .hand{text-align:left;border-bottom:3px solid var(--pink);border-radius:0 0 60% 40%;padding-bottom:6px}
+.foot .pill{white-space:nowrap;font-weight:400}
+.rule{display:flex;align-items:center;gap:14px;padding:0 24%;font-size:1.6rem}
+.rule::before,.rule::after{content:"";flex:1;border-top:1px solid var(--cream)}
+.more{background:var(--paper);color:var(--black);padding:46px 24px 100px;line-height:2;clip-path:polygon(0 24px,12% 10px,23% 20px,38% 4px,52% 18px,66% 6px,79% 16px,90% 0,100% 12px,100% 100%,0 100%)}
+.more h2{font:400 2.6rem 'Great Vibes',cursive;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;border:5px solid #fff;box-shadow:0 6px 16px #0004}
+#menu{display:none;position:absolute;left:6%;top:62px;z-index:9;background:var(--cream);border-radius:12px;padding:8px 20px}
+#menu a{display:block;color:var(--black);padding:6px;text-decoration:none}
+#music{display:none;position:fixed;z-index:8;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;background:var(--pink)}
+.fall{position:fixed;top:-30px;color:var(--pink);pointer-events:none;z-index:7;animation:fall 5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(180deg);opacity:0}}
+</style>
+</head>
+<body>
+<form id="gate">
+  <h1 class="our">Our Memories</h1>
+  <p>اكتبي كلمة السر يا حبيبتي</p>
+  <input id="pass" type="password" inputmode="numeric" aria-label="كلمة السر" autocomplete="off">
+  <button class="pill">افتحي ❤</button>
+  <p id="err" class="pink" role="alert"></p>
+</form>
+
+<div id="main">
+  <section class="hero">
+    <div class="bg"></div><div class="torn"></div>
+    <div class="top"><button id="burger" aria-label="القائمة">☰</button><button id="love" aria-label="قلوب" style="color:var(--black)">♡</button></div>
+    <nav id="menu" dir="rtl"><a href="#gallery">الصور</a><a href="#letter">رسالتي</a></nav>
+    <h1 class="title"><span class="our">Our ♡</span><b>Memories</b></h1>
+    <p class="sub">FOREVER &amp; ALWAYS <i>♥</i></p>
+    <p class="hand note">You<br>make life<br>better<br>♡</p>
+    <div class="stage">
+      <svg class="deco" viewBox="0 0 120 70"><path d="M0 68C20 60 30 46 38 40C20 28 14 10 24 8C32 6 38 16 38 22C44 8 56 8 54 18C53 28 44 36 38 40C60 52 84 46 94 34C78 26 74 10 84 8C90 7 95 14 94 19C100 6 112 6 110 16C108 25 100 32 94 34"/></svg>
+      <div class="frame"><img id="big" alt="صورتنا"><span id="count"></span></div>
+      <button class="nav" id="prev" style="left:4%" aria-label="السابق">‹</button>
+      <button class="nav" id="next" style="right:4%" aria-label="التالي">›</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="foot">
+      <p class="hand">Some people make<br>your world brighter</p>
+      <a class="pill" href="#gallery" style="text-decoration:none">🖼 My Gallery ›</a>
+    </div>
+    <div class="rule">♡</div>
+  </section>
+  <section class="more">
+    <h2 id="gallery">My Gallery</h2>
+    <div class="grid" id="grid"></div>
+    <h2 id="letter">For You ♡</h2>
+    <p>من يوم ما دخلتي حياتي وكل حاجة بقى ليها طعم. ضحكتك بتصلّح أسوأ يوم عندي، وصوتك هو المكان اللي برتاح فيه.<br>بحبك، النهارده وبكرة وعلى طول ❤</p>
+  </section>
+</div>
+<button id="music" aria-label="الأغنية">🎵</button>
+<audio id="song" src="song.mp3" loop></audio>
+
+<script>
+// ===== عدّل من هنا =====
+const PASSWORD = "12345";
+const PHOTOS = ["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg"];
+// =======================
+const $ = id => document.getElementById(id);
+let i = 0, x = 0;
+function show(n) {
+  i = (n + PHOTOS.length) % PHOTOS.length;
+  $("big").src = PHOTOS[i];
+  $("count").textContent = `${i + 1} / ${PHOTOS.length}`;
+  [...$("thumbs").children].forEach((b, j) => b.classList.toggle("on", j === i));
+}
+PHOTOS.forEach((src, j) => {
+  const b = document.createElement("button");
+  b.innerHTML = `<img src="${src}" alt="صورة ${j + 1}">`;
+  b.onclick = () => show(j);
+  $("thumbs").append(b);
+  $("grid").insertAdjacentHTML("beforeend", `<img src="${src}" alt="ذكرى ${j + 1}">`);
+});
+show(0);
+$("prev").onclick = () => show(i - 1);
+$("next").onclick = () => show(i + 1);
+$("big").ontouchstart = e => x = e.touches[0].clientX;
+$("big").ontouchend = e => {
+  const d = e.changedTouches[0].clientX - x;
+  if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1));
+};
+function heart() {
+  const h = document.createElement("span");
+  h.className = "fall"; h.textContent = "❤";
+  h.style.left = Math.random() * 95 + "vw";
+  document.body.append(h);
+  setTimeout(() => h.remove(), 5000);
+}
+$("love").onclick = () => { for (let n = 0; n < 15; n++) setTimeout(heart, n * 150); };
+$("burger").onclick = () => $("menu").style.display = $("menu").style.display === "block" ? "none" : "block";
+$("menu").onclick = () => $("menu").style.display = "none";
+$("gate").onsubmit = e => {
+  e.preventDefault();
+  if ($("pass").value.trim() !== PASSWORD) { $("err").textContent = "كلمة السر غلط"; return; }
+  $("gate").style.display = "none";
+  $("main").style.display = $("music").style.display = "block";
+  $("song").play().catch(() => $("music").textContent = "▶");
+};
+$("music").onclick = () => {
+  const s = $("song");
+  if (s.paused) { s.play(); $("music").textContent = "🎵"; }
+  else { s.pause(); $("music").textContent = "🔇"; }
+};
+</script>
+</body>
+</html>
